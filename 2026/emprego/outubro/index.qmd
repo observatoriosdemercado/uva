@@ -180,7 +180,7 @@ ano_ant   <- as.character(as.integer(ano_atual) - 1L)
 estoque_atual    <- estoquem |> filter(ano == ano_atual, mes == mes_label) |> pull(uva_total)
 estoque_anterior <- estoquem |> filter(ano == ano_ant,   mes == mes_label) |> pull(uva_total)
 var_estoque_pct  <- (estoque_atual - estoque_anterior) / estoque_anterior * 100
-sentido_estoque  <- if (var_estoque_pct >= 0) "aumento" else "redução"
+sentido_estoque  <- if (var_estoque_pct >= 0) "um aumento" else "uma redução"
 
 # Saldo / contratados / demitidos
 linha_atual    <- caged |> filter(ano == ano_atual, mes == mes_label)
@@ -239,7 +239,7 @@ sal_max    <- max(subclasse_positivos$salario, na.rm = TRUE)
 
 Os dados utilizados nesta análise são mensais e disponibilizados pelo CAGED (Cadastro Geral de Empregados e Desempregados) até o mês de `r strftime(atual, format = "%B de %Y")`. As variáveis são estoque de empregos, saldo de empregos, empregos por gênero, contratados por idade e por escolaridade para a cultura da uva. Considera-se o conjunto de municípios da Bahia (Casa Nova, Curaçá, Juazeiro, Sento Sé, Sobradinho, etc.) e Pernambuco (Belém do S. Francisco, Lagoa Grande, Orocó, Petrolina, etc.), que formam o Vale do Submédio São Francisco. No caso do **Estoque**, as informações são para todo o estado da Bahia e de Pernambuco.
 
-Em `r strftime(atual, format = "%B de %Y")`, o Estoque de empregos na cultura da uva é de `r fmt_num(estoque_atual)` pessoas. No mesmo mês do ano passado, este valor era de `r fmt_num(estoque_anterior)`, ou seja, ocorreu um `r sentido_estoque` do número de pessoas ocupadas na viticultura de `r fmt_pct(abs(var_estoque_pct))`%, nesta comparação.
+Em `r strftime(atual, format = "%B de %Y")`, o Estoque de empregos na cultura da uva é de `r fmt_num(estoque_atual)` pessoas. No mesmo mês do ano passado, este valor era de `r fmt_num(estoque_anterior)`, ou seja, ocorreu `r sentido_estoque` do número de pessoas ocupadas na viticultura de `r fmt_pct(abs(var_estoque_pct))`%, nesta comparação.
 
 O saldo de empregos na viticultura em `r strftime(atual, format = "%B de %Y")` no Vale do São Francisco é `r sinal_saldo`, de `r fmt_num(saldo_atual)` pessoas, ou seja, o total de contratações (`r fmt_num(contratados_atual)`) foi `r comp_demis` do que o total de demissões (`r fmt_num(demitidos_atual)`). Em relação ao mesmo mês do ano passado, se tem uma `r comp_saldo` no saldo total (`r fmt_num(saldo_anterior)` em `r ano_ant` e `r fmt_num(saldo_atual)` em `r ano_atual`), pois o número de pessoas que mantiveram o emprego foi `r qtd_mantem`.
 
