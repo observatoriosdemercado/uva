@@ -659,8 +659,8 @@ ggplotly(g) |> limpar_legenda_plotly() |> config(displayModeBar = FALSE)
 ```{r trabalho-setup}
 # === AJUSTAR MENSALMENTE ===
 ref_caged <- list(
-  mes_nome = "setembro",
-  mes_num  = 9,
+  mes_nome = "outubro",
+  mes_num  = 10,
   ano      = 2026
 )
 caged_dir <- "C:/Users/Lenovo/Dropbox/tempecon/dados_caged"
